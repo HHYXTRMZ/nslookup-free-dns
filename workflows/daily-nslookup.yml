@@ -1,0 +1,21 @@
+name: Daily NSLOOKUP
+
+on:
+  schedule:
+    - cron: '0 8 * * *'      # UTC 8 = 北京 16 点，自己调
+  workflow_dispatch:         # 手动触发，先测
+
+jobs:
+  dns-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: nslookup 域名（走递归，蹭一次 DNS 活动）
+        run: |
+          echo "=== $(date -u) ==="
+          nslookup hhyxtrmz.abrdns.com        
+          nslookup hhyxtrmz.qzz.io
+          echo "=== done ==="
+
+    #  - name: nslookup 直打权威 NS（可选，让 CloudNS NS 亲自答一次）
+    #    run: |
+    #     nslookup 你的域名.abrdns.com ns1.cloudns.net
